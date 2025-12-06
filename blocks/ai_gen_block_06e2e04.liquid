@@ -1,0 +1,228 @@
+{% doc %}
+  @prompt
+    Quick links
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-quick-links-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ai-quick-links__heading-{{ ai_gen_id }} {
+    margin: 0 0 8px 0;
+    font-size: {{ block.settings.heading_size }}px;
+    color: {{ block.settings.heading_color }};
+    text-transform: {{ block.settings.heading_text_transform }};
+  }
+
+  .ai-quick-links__list-{{ ai_gen_id }} {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: {{ block.settings.link_spacing }}px;
+  }
+
+  .ai-quick-links__item-{{ ai_gen_id }} {
+    margin: 0;
+  }
+
+  .ai-quick-links__link-{{ ai_gen_id }} {
+    color: {{ block.settings.link_color }};
+    text-decoration: none;
+    font-size: {{ block.settings.link_size }}px;
+    transition: color 0.2s ease;
+    display: inline-block;
+  }
+
+  .ai-quick-links__link-{{ ai_gen_id }}:hover {
+    color: {{ block.settings.link_hover_color }};
+  }
+{% endstyle %}
+
+<div class="ai-quick-links-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  {% if block.settings.heading != blank %}
+    <h3 class="ai-quick-links__heading-{{ ai_gen_id }}">{{ block.settings.heading }}</h3>
+  {% endif %}
+
+  <ul class="ai-quick-links__list-{{ ai_gen_id }}">
+    {% for i in (1..6) %}
+      {% assign link_text_key = 'link_text_' | append: i %}
+      {% assign link_url_key = 'link_url_' | append: i %}
+      {% assign link_text = block.settings[link_text_key] %}
+      {% assign link_url = block.settings[link_url_key] %}
+
+      {% if link_text != blank %}
+        <li class="ai-quick-links__item-{{ ai_gen_id }}">
+          <a href="{{ link_url }}" class="ai-quick-links__link-{{ ai_gen_id }}">
+            {{ link_text }}
+          </a>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "Quick links",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Quick links"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 12,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "heading_text_transform",
+      "label": "Heading text case",
+      "options": [
+        {
+          "value": "none",
+          "label": "Default"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Links"
+    },
+    {
+      "type": "text",
+      "id": "link_text_1",
+      "label": "Link 1 text",
+      "default": "Search"
+    },
+    {
+      "type": "url",
+      "id": "link_url_1",
+      "label": "Link 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "link_text_2",
+      "label": "Link 2 text",
+      "default": "About us"
+    },
+    {
+      "type": "url",
+      "id": "link_url_2",
+      "label": "Link 2 URL"
+    },
+    {
+      "type": "text",
+      "id": "link_text_3",
+      "label": "Link 3 text",
+      "default": "Contact"
+    },
+    {
+      "type": "url",
+      "id": "link_url_3",
+      "label": "Link 3 URL"
+    },
+    {
+      "type": "text",
+      "id": "link_text_4",
+      "label": "Link 4 text",
+      "default": "Privacy policy"
+    },
+    {
+      "type": "url",
+      "id": "link_url_4",
+      "label": "Link 4 URL"
+    },
+    {
+      "type": "text",
+      "id": "link_text_5",
+      "label": "Link 5 text"
+    },
+    {
+      "type": "url",
+      "id": "link_url_5",
+      "label": "Link 5 URL"
+    },
+    {
+      "type": "text",
+      "id": "link_text_6",
+      "label": "Link 6 text"
+    },
+    {
+      "type": "url",
+      "id": "link_url_6",
+      "label": "Link 6 URL"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "range",
+      "id": "link_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Link size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "link_spacing",
+      "min": 4,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Link spacing",
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "link_hover_color",
+      "label": "Link hover color",
+      "default": "#333333"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Quick links"
+    }
+  ]
+}
+{% endschema %}
